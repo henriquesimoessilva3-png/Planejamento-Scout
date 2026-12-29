@@ -85,5 +85,7 @@ function draw(){document.documentElement.lang=X('pt-BR','en');document.title=(K?
 const save=()=>{try{history.replaceState(null,'','#'+(K||'inicio')+'-'+X('pt','en'))}catch(e){}};
 const limpa=()=>document.querySelectorAll('.foco,.card.on').forEach(e=>e.classList.remove('foco','on'));
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){limpa();return}if(b.dataset.l){const y=scrollY;L=+b.dataset.l;draw();save();scrollTo({top:y,behavior:'instant'})}else if(b.dataset.k){K=b.dataset.k;draw();save();scrollTo({top:0,behavior:'instant'})}else if(b.dataset.c){limpa();const c=$('#c'+b.dataset.c);$('.pf').classList.add('foco');c.classList.add('on');c.scrollIntoView({block:'center'})}});
-const h=location.hash.slice(1).split('-');if(D[h[0]])K=h[0];if(h[1]=='en')L=1;draw();
+const rota=()=>{const h=location.hash.slice(1).split('-');K=D[h[0]]?h[0]:null;L=h[1]=='en'?1:0;draw()};rota();addEventListener('hashchange',()=>{rota();scrollTo(0,0)});
+// link fixo: se houver versao mais nova no ar, recarrega uma vez
+const VER='1798578205';if(location.protocol=='https:')fetch('versao.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():VER).then(async v=>{v=v.trim();let j;try{j=sessionStorage.v}catch(e){}if(v!=VER&&j!=v){try{sessionStorage.v=v}catch(e){return}await fetch(location.pathname+location.search,{cache:'reload'});location.reload()}}).catch(()=>{});
 </script></body></html>
